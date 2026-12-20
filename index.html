@@ -1,279 +1,272 @@
 <!doctype html>
-<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>等等鴨｜AI 智能選股與量化研究平台</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f8f6ef;color:#183f39;font:16px/1.65 -apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;font-variant-numeric:tabular-nums}main{width:min(1120px,94%);margin:0 auto}header,nav,.flex,.stats,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:26px 0 20px;justify-content:space-between;gap:18px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:.03em}img{width:70px;height:74px;object-fit:cover;border-radius:50%;background:white}small,p,footer{color:#506660;font-size:14px}input,select,button{font:inherit;color:inherit;padding:10px 12px;border:1px solid #d1ded8;border-radius:11px;min-width:0;max-width:100%;background:white}button{cursor:pointer;background:#19564c;color:white;font-weight:600;border:0;padding:11px 18px}button:hover{filter:brightness(.93)}button:disabled{opacity:.58;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d98c42;outline-offset:3px}#query{flex:1 1 180px}#ask{flex:0 1 460px}#msg{color:#913b56;min-height:0}nav{gap:5px;margin:8px 0 26px;padding-block:8px;border-block:1px solid #d7dfd8}nav button,.dim{color:#315a53;background:transparent;padding:10px 14px}nav button[aria-current=true]{color:white;background:#1c544a}.dim{background:#f6e6e8;color:#883a54}article{display:grid;grid-template-columns: 36% 1fr;align-items:start;gap:24px}section{background:#fff;border:1px solid #e5e5dc;padding:clamp(16px,2.3vw,30px);border-radius:22px;min-width:0}aside{min-width:0;padding:5px 8px}label{font-size:14px;font-weight:600;display:block;margin-block:13px}label input,label select{display:block;width:100%;margin-top:3px;font-size:16px;font-weight:400}h2{font-size:clamp(24px,3vw,32px);line-height:1.35;letter-spacing:.015em;margin:8px 0}h3{font-size:20px;margin:0 0 14px}.over{color:#99415b;font-size:13px;font-weight:bold;letter-spacing:.09em}.stats{align-items:stretch;margin:18px 0;gap:8px}.stats div{flex:1 1 124px;background:#f1f7f3;border-radius:12px;padding:14px}b{display:block;font-size:clamp(21px,2.2vw,29px);line-height:1.35;overflow-wrap:anywhere}strong{color:#963b57}.bar{display:flex;width:100%;overflow:hidden;border-radius:8px;height:20px;margin:18px 0}.row{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #e6ebe7}.key{display:inline-block;width:11px;height:11px;margin-right:8px;border-radius:3px}.tip{background:#fcf2da;border-radius:12px;padding:13px 17px;margin:16px 0;color:#654b26}.actions{margin-top:15px}.bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px 3px;text-align:center;margin:14px 0}.bars i{background:#549683;display:block;max-width:26px;border-radius:5px 5px 0 0;width:70%;margin:auto}.bars small{display:block}.bars div{font-size:13px;align-self:end}footer{border-top:1px solid #dce1d9;margin:32px 0 25px;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:16px}summary{cursor:pointer;color:#94506a;margin:12px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two label{margin:4px 0}#reset{flex-shrink:0;font-size:14px}#out:focus{outline:none}
-@media(max-width:770px){article{grid-template-columns:1fr;gap:16px}#ask{flex:1 1 100%}header{padding:18px 0 6px}nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}nav button{padding:9px 4px;font-size:14px}h1{font-size:24px}.bars{grid-template-columns:repeat(4,1fr)}.row{font-size:14px}footer{align-items:start}img{width:58px;height:60px}aside{padding:0 4px}section{border-radius:14px}.stats div{flex-basis:105px}.flex{gap:6px}#query{flex-basis:130px}}
-</style></head><body><main>
-<header><div class="flex"><img src="data:image/jpeg;base64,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" alt="戴著粉色貝雷帽的等等鴨"><div><h1>等等鴨</h1><p>AI 智能選股與量化研究平台</p></div></div><div id="ask"><div class="flex"><input id="query" aria-label="提問" maxlength="100" placeholder="例如，為什麼回測沒有成交？"><button id="go">幫我找工具</button></div><p id="msg" role="status"></p></div></header>
-<nav aria-label="展示單元" id="nav"></nav><article><aside><div class="over" id="over"></div><h2 id="title"></h2><p id="intro"></p><div id="controls"></div></aside><section id="out" tabindex="-1" aria-live="polite"></section></article>
-<footer><span>期末作品 · 互動展示版<br>本頁使用合成資料與固定案例，金額以新臺幣計。試算留在瀏覽器內，未連接券商或即時行情。</span><button id="reset" class="dim">重設示範</button></footer>
-</main><script>
-'use strict';
-// Local one-nearest-neighbour intent routing. No investment advice or numeric inference.
-const examples={
- first:['我是新手，想買第一筆','手上現金夠買幾股','跌百分之五會損失多少','買股票要算哪些成本','我想先模擬買入','我能接受多少虧損','交易費用會吃掉報酬嗎'],
- audit:['我想比較策略回測結果','怎麼確認模型有算對','為什麼回測沒有成交','想驗證均線策略','比較滑價和手續費','交易單位會影響績效嗎','想看 Agent 工具紀錄'],
- income:['退休後每月生活費夠嗎','季配息可不可以支應開銷','現金流有缺口怎麼辦','退休金每個月夠不夠用','如果減配要準備多少現金','每月固定收入和支出','哪個月領不到配息']
-};
-const terms=s=>{
- const x=s.normalize('NFKC').toLowerCase().replace(/[^\p{L}]/gu,'');
- return [...new Set(Array.from({length:Math.max(0,x.length-1)},(_,i)=>x.slice(i,i+2)))];
-};
-const docs=Object.entries(examples).flatMap(([route,list])=>list.map(text=>({route,text,words:terms(text)})));
-const df=new Map();
-for(const d of docs) for(const t of d.words)df.set(t,(df.get(t)||0)+1);
-const w=t=>Math.log(1+(docs.length+1)/((df.get(t)||0)+1))**2;
-const total=words=>words.reduce((a,b)=>a+w(b),0);
-function predictIntent(text){
- // A financial filter, unverified promise or ambiguous request must not silently turn into a different task.
- if(/本益比|營收|股價|收盤價|[<>＝=]|保證|一定漲|必賺|穩賺|\bpe\b/i.test(text))return null;
- const q=terms(text);if(!q.length)return null;
- const scores=docs.map(d=>{
-   const hits=q.filter(t=>d.words.includes(t));
-   return {route:d.route,text:d.text,score:total(hits)/Math.sqrt(total(d.words)*total(q)),hits};
- }).sort((a,b)=>b.score-a.score);
- const best=scores[0],second=scores.find(d=>d.route!==best.route);
- if(best.score<.21||best.score-second.score<.047||best.hits.length<2)return null;
- return best;
-}
+<html lang="zh-Hant" data-theme="light" data-color="tw" data-density="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fbf9f3">
+  <title>等等鴨｜AI 智能選股與量化研究平台</title>
+  <link rel="icon" href="assets/duck-logo.svg">
+  <link rel="stylesheet" href="css/waitduck.css">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <div id="side-backdrop" class="side-backdrop" hidden></div>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="主導覽列">
+      <div class="side-top">
+        <a class="brand" href="#start">
+          <img src="assets/duck-logo.svg" alt="等等鴨標誌">
+          <div class="brand-text">
+            <strong>等等鴨</strong>
+            <small>AI 選股與量化研究</small>
+          </div>
+        </a>
+        <button class="icon-btn" id="btn-collapse" title="收合／展開側欄" aria-label="收合側欄">☰</button>
+      </div>
 
-const PAPER_CAPITAL=100000;
-function makeSyntheticData(seed = 2401, n = 300) {
-  let s = seed >>> 0;
-  const rnd = () => { s = (1664525 * s + 1013904223) >>> 0; return s / 4294967296; };
-  const date = new Date('2025-01-02T00:00:00Z');
-  const rows = [];
-  for (let i = 0; i < n; i++) {
-    while ([0, 6].includes(date.getUTCDay())) date.setUTCDate(date.getUTCDate() + 1);
-    const close = 132 + 0.035 * i + 12 * Math.sin(i / 17) + 5 * Math.sin(i / 6.2) + (rnd() - 0.5) * 2.2;
-    const open = (i ? rows[i - 1].close : close) + (rnd() - 0.5) * 2;
-    rows.push({
-      date: date.toISOString().slice(0, 10),
-      open,
-      close,
-      high: Math.max(open, close) + rnd() * 1.5,
-      low: Math.min(open, close) - rnd() * 1.5,
-      volume: Math.floor(1500 + rnd() * 3500),
-    });
-    date.setUTCDate(date.getUTCDate() + 1);
-  }
-  return { id: `SYNTH-${seed}-${n}-v1`, seed, symbol: 'DEMO', sourceType: 'synthetic', kind: '合成教學資料（非真實市場）', rows };
-}
+      <button class="side-search" id="btn-open-search" aria-label="搜尋股票或功能，快捷鍵 Ctrl+K">
+        <span class="ico">🔍</span>
+        <span>搜尋股票或功能</span>
+        <span class="kbd">Ctrl K</span>
+      </button>
 
-function validateParams(p) {
-  const ranges = { initialCash: [1000, 10000000], fast: [2, 80], slow: [5, 150], feeBps: [0, 100], slipBps: [0, 100] };
-  for (const [key, [min, max]] of Object.entries(ranges)) {
-    if (!Number.isFinite(p[key]) || p[key] < min || p[key] > max) throw Error(`${key} 超出允許範圍`);
-  }
-  if (!Number.isInteger(p.fast) || !Number.isInteger(p.slow) || p.fast >= p.slow) throw Error('短均線必須小於長均線，且使用整數。');
-  if (![1, 1000].includes(p.lot)) throw Error('股數單位僅支援 1 或 1000。');
-  return p;
-}
+      <div class="side-scroll">
+        <div class="nav-group">
+         <button class="nav-btn" data-route="start"><span class="ico">⌂</span><span class="lbl">研究首頁</span></button>
+         <button class="nav-btn" data-route="finder"><span class="ico">◎</span><span class="lbl">條件選股</span></button>
+         <button class="nav-btn" data-route="first"><span class="ico">01</span><span class="lbl">新手第一筆</span></button>
+         <button class="nav-btn" data-route="audit"><span class="ico">02</span><span class="lbl">量化驗證</span></button>
+         <button class="nav-btn" data-route="income"><span class="ico">03</span><span class="lbl">退休現金流</span></button>
+        </div>
+        <!-- 左側常駐快速盯盤（可收合） -->
+        <details class="side-wl-box" open id="side-wl-details">
+          <summary class="side-wl-sum">
+            <span>⭐ 快速盯盤</span>
+            <span class="badge" id="side-wl-mini-cnt">3</span>
+          </summary>
+          <div id="side-mini-wl" class="side-wl-list">
+            <div class="card-sub" style="padding:6px">載入報價中…</div>
+          </div>
+        </details>
 
-const meanRows = (rows, i, n) => i < n - 1 ? null : rows.slice(i - n + 1, i + 1).reduce((a, x) => a + x.close, 0) / n;
-const regimeRows = (rows, i, p) => i < p.slow - 1 ? false : meanRows(rows, i, p.fast) > meanRows(rows, i, p.slow);
+        <div class="nav-group">
+          <div class="nav-group-label">AI 選股研究</div>
+          <button class="nav-btn" data-route="aichat">
+            <span class="ico">🤖</span><span class="lbl">選股研究對話台</span>
+          </button>
+          <button class="nav-btn" data-route="aiscreen"><span class="ico">🔎</span><span class="lbl">AI 一句話選股</span><span class="badge">AI</span></button>
+          <button class="nav-btn" data-route="masters"><span class="ico">🎓</span><span class="lbl">大師與精選策略</span><span class="badge">12</span></button>
+          <button class="nav-btn" data-route="skillhub"><span class="ico">🧰</span><span class="lbl">SkillHub & AI 看板</span></button>
+        </div>
 
-function executeFill(state, side, bar, p) {
-  const fee = p.feeBps / 10000, slip = p.slipBps / 10000, tax = p.feeBps > 0 ? 0.001 : 0;
-  const price = bar.open * (side === 'buy' ? 1 + slip : 1 - slip);
-  const qty = side === 'buy' ? Math.floor((state.cash / (price * (1 + fee))) / p.lot) * p.lot : state.shares;
-  if (!qty) return { ok: false, reason: side === 'buy' ? '現金不足一個設定股數單位' : '目前沒有持股' };
-  const gross = qty * price, cost = gross * (fee + (side === 'sell' ? tax : 0));
-  if (side === 'buy') { state.cash -= gross + cost; state.shares += qty; }
-  else { state.cash += gross - cost; state.shares = 0; }
-  if (Math.abs(state.cash) < 1e-8) state.cash = 0;
-  return { ok: true, side, date: bar.date, qty, price, cost, slippage: Math.abs(price - bar.open) * qty, cash: state.cash, shares: state.shares };
-}
+        <div class="nav-group">
+          <div class="nav-group-label">新手與財富規劃</div>
+          <button class="nav-btn" data-route="wizard">
+            <span class="ico">🧭</span><span class="lbl">新手投資配置問卷</span><span class="badge">HOT</span>
+          </button>
+          <button class="nav-btn" data-route="planner">
+            <span class="ico">🌱</span><span class="lbl">複利退休 × 配息月曆</span>
+          </button>
+        </div>
 
-function runMaBacktest(data, params, benchmark = false) {
-  const p = validateParams({ ...params }), rows = data.rows;
-  const state = { cash: p.initialCash, shares: 0 }, curve = [], trades = [];
-  let blocked = 0, peak = p.initialCash, maxDD = 0;
-  for (let i = p.slow; i < rows.length; i++) {
-    const target = benchmark ? true : regimeRows(rows, i - 1, p);
-    if (target && !state.shares) {
-      const t = executeFill(state, 'buy', rows[i], p);
-      if (t.ok) trades.push({ ...t, signalDate: rows[i - 1].date });
-      else blocked++;
-    } else if (!target && state.shares) {
-      const t = executeFill(state, 'sell', rows[i], p);
-      if (t.ok) trades.push({ ...t, signalDate: rows[i - 1].date });
-    }
-    const equity = state.cash + state.shares * rows[i].close;
-    peak = Math.max(peak, equity);
-    const dd = equity / peak - 1;
-    maxDD = Math.max(maxDD, -dd);
-    curve.push({ date: rows[i].date, equity, drawdown: dd, cash: state.cash, shares: state.shares, index: i });
-  }
-  const end = curve.at(-1)?.equity ?? p.initialCash;
-  return { params: p, curve, trades, end, returnPct: (end / p.initialCash - 1) * 100, maxDD: maxDD * 100, blocked, cash: state.cash, shares: state.shares, cost: trades.reduce((s, t) => s + t.cost, 0) };
-}
+        <div class="nav-group">
+          <div class="nav-group-label">市場探索與選品</div>
+          <button class="nav-btn" data-route="overview"><span class="ico">🏠</span><span class="lbl">盤前總覽</span></button>
+          <button class="nav-btn" data-route="rank"><span class="ico">🏆</span><span class="lbl">行情排行與直方圖</span></button>
+          <button class="nav-btn" data-route="treemap"><span class="ico">🗺️</span><span class="lbl">產業熱力圖</span></button>
+          <button class="nav-btn" data-route="industries"><span class="ico">🫧</span><span class="lbl">主題產業輪動泡泡</span></button>
+          <button class="nav-btn" data-route="strategies"><span class="ico">🎯</span><span class="lbl">策略選股卡片牆</span></button>
+          <button class="nav-btn" data-route="etf"><span class="ico">🧺</span><span class="lbl">ETF 與折溢價專區</span><span class="badge">30</span></button>
+          <button class="nav-btn" data-route="compare"><span class="ico">⚔️</span><span class="lbl">VS 多檔並排 PK</span></button>
+        </div>
 
-const round2 = n => Math.round(n * 100) / 100;
+        <div class="nav-group">
+          <div class="nav-group-label">深度研究與環境</div>
+          <button class="nav-btn" data-route="instrument"><span class="ico">📈</span><span class="lbl">個股深度研究</span></button>
+          <button class="nav-btn" data-route="radar"><span class="ico">📡</span><span class="lbl">基本面雷達</span></button>
+          <button class="nav-btn" data-route="marketoverview"><span class="ico">🌐</span><span class="lbl">市場總覽與篩選</span></button>
+          <button class="nav-btn" data-route="market"><span class="ico">🌡️</span><span class="lbl">市場環境分析</span></button>
+          <button class="nav-btn" data-route="calendar"><span class="ico">📅</span><span class="lbl">財經日曆</span></button>
+        </div>
 
-function paperPortfolio(log) {
-  let balance = PAPER_CAPITAL, shares = 0, basis = 0, realized = 0, fees = 0, version = 1, rule = 2, losses = 0;
-  const exits = [];
-  for (const e of log || []) {
-    if (e.type === 'version') { rule = e.rule; version = e.version; continue; }
-    if (e.type !== 'fill') continue;
-    const buy = e.side === 'buy';
-    const gross = round2(e.price * e.qty), fee = round2(gross * (buy ? 0.001 : 0.002));
-    fees = round2(fees + fee);
-    if (buy) {
-      basis = round2(basis + gross + fee); shares += e.qty; balance = round2(balance - gross - fee);
-    } else {
-      const portion = round2(basis * e.qty / Math.max(shares, 1));
-      const net = round2(gross - fee - portion);
-      realized = round2(realized + net); balance = round2(balance + gross - fee);
-      basis = round2(basis - portion); shares -= e.qty; exits.push(net);
-      losses = net < 0 ? losses + 1 : 0;
-    }
-  }
-  return { balance, shares, basis, realized, fees, version, rule, exits, losses };
-}
+        <div class="nav-group">
+          <div class="nav-group-label">量化交易與模擬</div>
+          <button class="nav-btn" data-route="signals"><span class="ico">⚡</span><span class="lbl">今日量化訊號</span><span class="badge" id="nav-sig-cnt">—</span></button>
+          <button class="nav-btn" data-route="positions"><span class="ico">🛡️</span><span class="lbl">持倉追蹤與風控</span></button>
+          <button class="nav-btn" data-route="watchlist"><span class="ico">⭐</span><span class="lbl">自選股與提醒</span><span class="badge" id="nav-wl-cnt">0</span></button>
+          <button class="nav-btn" data-route="paper"><span class="ico">🦆</span><span class="lbl">等等鴨模擬交易室</span></button>
+        </div>
 
-function paperEstimate(state, side, qty, price) {
-  if (!Number.isSafeInteger(qty) || qty <= 0 || qty > 1000000) throw Error('股數須為 1 至 1,000,000 的整數。');
-  if (!Number.isFinite(price) || price <= 0) throw Error('目前無有效成交報價。');
-  const buy = side === 'buy', gross = round2(qty * price), fee = round2(gross * (buy ? 0.001 : 0.002));
-  const balance = round2(state.balance + (buy ? -gross : gross) - fee), shares = state.shares + (buy ? qty : -qty);
-  if (shares < 0) throw Error('模擬持股不足，無法賣出。');
-  if (balance < 0) throw Error('可用現金不足，請縮小股數。');
-  const realized = buy ? null : round2(gross - fee - round2(state.basis * qty / Math.max(state.shares, 1)));
-  return { gross, fee, balance, shares, realized, shock: round2(shares * price * 0.05) };
-}
+        <div class="nav-group">
+          <div class="nav-group-label">報告與公告</div>
+          <button class="nav-btn" data-route="report"><span class="ico">📰</span><span class="lbl">每日盤前／盤後報告</span></button>
+          <button class="nav-btn" data-route="news"><span class="ico">📢</span><span class="lbl">重大訊息公告</span></button>
+          <button class="nav-btn" data-route="events"><span class="ico">🔔</span><span class="lbl">通知中心</span><span class="badge" id="nav-ev-cnt">0</span></button>
+        </div>
 
-const cash=x=>Math.round(x*100)/100;
-const int=(n,low=0,high=10000000)=>Number.isSafeInteger(n)&&n>=low&&n<=high;
-function limitShares(state,price,cap) {
- if(!Number.isFinite(price)||price<=0||!int(cap,1,1e9))return 0;
- let lo=0,hi=1000000;
- while(lo<hi){
-   const mid=Math.ceil((lo+hi)/2);
-   try{if(paperEstimate(state,'buy',mid,price).shock<=cap){lo=mid;continue}}catch{}
-   hi=mid-1;
- }
- return lo;
-}
-const lesson=makeSyntheticData(2401,500).rows;
-function sizeTest(qty,cap,index=299) {
- if(!int(qty,1,1e6)||!int(cap,1,1e9)||!int(index,0,lesson.length-2))throw Error('請填入正整數股數與情境上限。');
- const price=cash(lesson[index].close),p=paperPortfolio([]),max=limitShares(p,price,cap);
- const gross=cash(qty*price),fee=cash(gross*.001),shock=cash(gross*.05);
- return {index,price,qty,cap,max,gross,fee,shock,blocked:qty>max,shortCash:gross+fee>p.balance};
-}
-function closeLesson(s,days=1) {
- const checked=sizeTest(s.qty,s.cap,s.index);
- if(checked.blocked||![1,3,5].includes(days)||!lesson[s.index+days]) throw Error('請先核對風險上限與日期。');
- const exit=cash(lesson[s.index+days].close);
- const book=paperPortfolio([{type:'fill',side:'buy',price:checked.price,qty:s.qty}]);
- const sale=paperEstimate(book,'sell',s.qty,exit);
- return {exit,fees:cash(checked.fee+sale.fee),diff:cash(sale.gross-checked.gross),net:sale.realized,days};
-}
-function incomePlan({spend,fixed,dividend,buffer,cut=0,interval=3}){
- if(![spend,fixed,dividend,buffer].every(x=>int(x,0,1e8))||!int(cut,0,100)||![1,3,6,12].includes(interval))throw Error('請填入 0 至 1 億元的整數，並檢查減配幅度。');
- let total=0,need=0,below=0;
- const months=Array.from({length:12},(_,i)=>{
-  const payout=(i+1)%interval===0?cash(dividend*(100-cut)/100):0;
-  const net=cash(fixed+payout-spend);
-  total=cash(total+net);need=Math.max(need,-total);
-  if(net<0)below++;
-  return {month:i+1,payout,net,balance:cash(buffer+total)};
- });
- return {months,total,need,below,short:Math.max(0,cash(need-buffer)),first:months.find(m=>m.balance<0)?.month??null};
-}
-const fields={本益比:'pe',pe:'pe',營收年增率:'growth',營收年增:'growth',股價:'price',收盤價:'price'};
-function filterQuery(s){
- const parts=s.normalize('NFKC').trim().toLowerCase().replace(/^(幫我)?(找出|找|篩選|篩出|選出)\s*/,'').replace(/的(股票|公司|台股)$/,'').split(/[,;、\n]|(?:而且|以及|並且|且|和)/).map(x=>x.trim()).filter(Boolean);
- if(!parts.length)throw Error('請填寫至少一個條件。');
- const rules=parts.map(part=>{
-  const m=/^(本益比|pe|營收年增率?|股價|收盤價)\s*(大於等於|小於等於|至少|至多|超過|高於|低於|大於|小於|>=|<=|>|<|=)\s*(-?\d+(?:\.\d+)?)\s*([%元倍]?)$/.exec(part);
-  if(!m||!Number.isFinite(+m[3]))throw Error('未辨識「'+part+'」，沒有套用這次查詢。試試「本益比低於15，營收年增超過20%」。');
-  const field=fields[m[1]];
-  if(m[4]&&m[4]!==({pe:'倍',price:'元',growth:'%'})[field])throw Error('請確認單位，本益比用倍、營收年增用 %、股價用元。');
-  const op=({大於等於:'>=',至少:'>=',小於等於:'<=',至多:'<=',高於:'>',超過:'>',大於:'>',低於:'<',小於:'<'})[m[2]]||m[2];
-  const target=+m[3];
-  return {field,op,target,label:({pe:'本益比',price:'股價',growth:'營收年增'})[field]+' '+op+' '+target+({pe:' 倍',price:' 元',growth:'%'})[field]};
- });
- let rows=data.rows.slice();const counts=[];
- for(const {field,op,target} of rules){
-  rows=rows.filter(r=>{const x=r[field];return Number.isFinite(x)&&(field==='growth'||x>0)&&({'<':x<target,'>':x>target,'>=':x>=target,'<=':x<=target,'=':x===target})[op]});
-  counts.push(rows.length);
- }
- return {rows:rows.sort((a,b)=>a.code.localeCompare(b.code)),rules,counts};
-}
+        <div class="nav-group">
+          <div class="nav-group-label">回測與研究驗證</div>
+          <button class="nav-btn" data-route="perf"><span class="ico">📊</span><span class="lbl">績效與停損解剖</span></button>
+          <button class="nav-btn" data-route="backtest"><span class="ico">🧪</span><span class="lbl">單檔與組合回測</span></button>
+          <button class="nav-btn" data-route="learning"><span class="ico">🧠</span><span class="lbl">影子追蹤與策略學習</span></button>
+          <button class="nav-btn" data-route="ducklab"><span class="ico">🔬</span><span class="lbl">研究工作台與前推驗證</span></button>
+          <button class="nav-btn" data-route="journal"><span class="ico">📓</span><span class="lbl">我的研究筆記</span><span class="badge" id="nav-jr-cnt">0</span></button>
+        </div>
 
-const saved=[{"mask":0,"lot":1,"end":93711.40000000001,"tradeCount":1,"maxDD":9.905012786740242,"shares":892,"blocked":0},{"mask":1,"lot":1,"end":93618.658,"tradeCount":1,"maxDD":9.903838821296663,"shares":891,"blocked":0},{"mask":2,"lot":1,"end":93661.448,"tradeCount":1,"maxDD":9.909771885758033,"shares":892,"blocked":0},{"mask":3,"lot":1,"end":93568.712104,"tradeCount":1,"maxDD":9.908601552249907,"shares":891,"blocked":0},{"mask":4,"lot":1000,"end":100000,"tradeCount":0,"maxDD":0,"shares":0,"blocked":22},{"mask":5,"lot":1000,"end":100000,"tradeCount":0,"maxDD":0,"shares":0,"blocked":22},{"mask":6,"lot":1000,"end":100000,"tradeCount":0,"maxDD":0,"shares":0,"blocked":22},{"mask":7,"lot":1000,"end":100000,"tradeCount":0,"maxDD":0,"shares":0,"blocked":22}];const basket=[[34825,2.72,[7,11]],[50855,7.65,[3,6,9,12]],[13440,10.7,[7]],[13440,10.18,[7]],[13440,9.45,[7]],[57041,0,[]],[51856,4.15,[2,5,8,11]],[29103,5.65,[1,4,7,10]]];
-const data={rows:Array.from({length:24},(_,i)=>({code:'D'+String(1+i).padStart(2,'0'),pe:i===6?null:(i*13%27)+5,growth:i*17%63-20,price:50+i*7}))};
-const $=id=>document.getElementById(id),fmt=(v,d=0)=>v.toLocaleString("zh-TW",{minimumFractionDigits:d,maximumFractionDigits:d}),
-stat=(...pairs)=>'<div class="stats">'+pairs.map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>',
-row=(k,v)=>'<div class="row"><span>'+k+'</span><strong>'+v+'</strong></div>',tip=t=>'<div class="tip">'+t+'</div>',
-btn=(t,id)=>'<button id="'+id+'">'+t+'</button>',num=(label,id,value,low=0,hi=10000000,step=1)=>'<label>'+label+'<input type="number" id="'+id+'" value="'+value+'" min="'+low+'" max="'+hi+'" step="'+step+'" required></label>',
-sel=(label,id,arr)=>'<label>'+label+'<select id="'+id+'">'+arr.map(([v,t])=>'<option value="'+v+'">'+t+'</option>').join('')+'</select></label>',
-val=id=>+$(id).value, tabs={
- plan:['配置問卷','這筆錢能承受多少波動？','先把能接受的跌幅換成金額，再看哪個條件改變配置。以下以中性市場情境示範。',num('起始資金（元）','capital',300000,10000,10000000)+sel('預計多久會用到這筆錢？','horizon',[[15,'7 年以上'],[0,'3 至 7 年'],[-25,'1 至 3 年'],[-10,'以領息為主']])+sel('目前的人生階段','stage',[[10,'學生或剛起步'],[5,'職場成長期'],[-5,'家庭責任期'],[-15,'準退休']])+sel('可以接受的帳面跌幅','dd',[[15,'15%'],[8,'8%'],[20,'20%'],[30,'30%']])+sel('緊急預備金','reserve',[[12,'約 3 個月'],[6,'6 個月以上'],[20,'還沒準備']])],
- calendar:['配息月曆','哪幾個月會收到錢？','沿用問卷的股債金額。按示範組合分配到八筆部位，觀察領息月份。',sel('假設配息減少','cut',[[0,'維持原額'],[15,'減少 15%'],[30,'減少 30%'],[100,'全年暫停']])+btn('回問卷調整配置','back')],
- income:['複利與退休','退休金能撐過每個月嗎？','分開試算累積期與退休後第一年。改變投資年限、生活費或季配金額，看看差在哪裡。','<div class="two">'+num('起始資金（元）','init',300000)+num('每月投入（元）','save',15000)+num('累積年數','years',25,1,50)+num('假設年報酬率 %','rate',7.5,-20,20,0.1)+'</div><h3 style="margin:18px 0 4px">退休後的現金收支</h3><div class="two">'+num('期初現金','buffer',10000)+num('每月生活費','spend',30000)+num('月固定收入','fixed',22000)+num('每季末配息','div',24000)+'</div>'+sel('配息情境','hair',[[0,'維持原額'],[30,'減少 30%'],[100,'全年暫停']])],
- finder:['條件選股','每一道條件篩掉了誰？','用 24 家虛構公司練習篩選。支援本益比、營收年增與股價，用逗號分開條件。','<label>輸入篩選條件<input id="filter" maxlength="100" value="本益比低於15，營收年增超過20%"></label>'+btn('篩選示範公司','apply')],
- audit:['回測驗證','報酬率為零，有買到嗎？','切換 8 組已重算的案例結果。0050 歷史案例使用 10 萬元和 20／60 日均線。另可用合成資料即時計算。',sel('資料與運作方式','mode',[[0,'歷史案例 · 結果重播'],[1,'合成行情 · 即時重算']])+sel('最小交易單位','lot',[[1000,'1,000 股'],[1,'1 股']])+sel('手續費','fee',[[10,'0.10%'],[0,'0%']])+sel('每次買賣的滑價','slip',[[5,'0.05%'],[0,'0%']])],
- first:['模擬交易','買得起，也跌得起嗎？','以模擬資金 10 萬元、每股 126.29 元練習。先設定下跌 5% 能接受的價差損失，再決定要不要進場。',num('試算股數','qty',100,1,1000000)+num('可承受的價差損失（元）','cap',500,1)+sel('多久後賣出？','days',[[1,'隔一個交易日'],[3,'3 個交易日'],[5,'5 個交易日']])]};
-const state={},colors=['#297865','#d88498','#e6b655'];let active,allocation,timer;const log=[];
-const storeHere=()=>{state[active]=Object.fromEntries([...$('controls').querySelectorAll('input,select')].map(e=>[e.id,e.value]))};
-function openTab(k){
- clearInterval(timer);if(active)storeHere();active=k;const a=tabs[k];$('nav').innerHTML=Object.keys(tabs).map(id=>'<button data-key="'+id+'" aria-current="'+(k===id)+'">'+tabs[id][0]+'</button>').join('');
- $('over').textContent='0'+(Object.keys(tabs).indexOf(k)+1)+'  /  '+a[0];$('title').textContent=a[1];$('intro').textContent=a[2];$('controls').innerHTML=a[3];
- for(const [id,v] of Object.entries(state[k]||{}))$(id).value=v;
- if(k==='finder')$('apply').onclick=render;
- if(k==='calendar')$('back').onclick=()=>openTab('plan');
- if(location.hash!=='#'+k)history.replaceState(null,'','#'+k);render();
-}
-function compute(capital,h,stage,dd,liquid){
- const eq=Math.max(20,Math.min(60+h+stage,({8:25,15:42,20:58,30:85})[dd])),reserve=Math.min(100-eq,liquid);
- const pct=[eq,100-eq-reserve,reserve],money=pct.map(x=>Math.round(x*capital/100));money[1]=capital-money[0]-money[2];
- return {pct,money,capital,inv:capital-money[2]};
-}
-function render(){
- clearInterval(timer);const out=$('out');
- if($('controls').querySelector(':invalid')){if(active==='plan')allocation=null;out.innerHTML=tip('請在欄位範圍內輸入完整數值。');return}
- if(active==='plan'){
- const a=allocation=compute(...['capital','horizon','stage','dd','reserve'].map(val));
- out.innerHTML='<h3>新手投資配置問卷</h3>'+stat(['如果跌 '+val('dd')+'%',fmt(a.capital*val('dd')/100)+' 元'],['扣除保留現金',fmt(a.inv)+' 元'])+'<div class="bar">'+a.pct.map((x,i)=>'<span style="width:'+x+'%;background:'+colors[i]+'"></span>').join('')+'</div>'+a.pct.map((x,i)=>row('<i class="key" style="background:'+colors[i]+'"></i>'+['股票','債券','現金'][i]+' '+x+'%',fmt(a.money[i])+' 元')).join('')+tip('分成四批，每批約 '+fmt(a.inv/4)+' 元。先留 '+fmt(a.money[2])+' 元現金，再看投入部位的配息。')+'<p>示範規則以股票 60% 起算，依期限及人生階段調整。容忍跌幅 '+val('dd')+'% 對應股票上限 '+({8:25,15:42,20:58,30:85})[val('dd')]+'%。這是教學假設，實際損失可能更高。</p><div class="actions">'+btn('帶入配息月曆 →','importPlan')+'</div>';
- $('importPlan').onclick=()=>openTab('calendar');
- }else if(active==='calendar'){
- if(!allocation){out.innerHTML=tip('請先回配置問卷補齊金額。');return}
- const a=allocation,cal=Array(12).fill(0),flow=basket.map(([amt,y,mo],i)=>{
- const value=amt*(i<5?a.money[0]/126000:a.money[1]/138000);
- for(const m of mo)cal[m-1]+=value*(1-val('cut')/100)*y/100/mo.length;
- return row((i<5?'股票 ':'債券 ')+String.fromCharCode(65+i)+' · '+(mo.length?mo.join('、')+' 月':'不配息'),fmt(value)+' 元 × '+y+'%')});
- const total=cal.reduce((x,y)=>x+y,0);
- out.innerHTML='<h3>複利退休 × 配息月曆</h3>'+stat(['試算部位',fmt(a.inv)],['全年估計',fmt(total)],['月平均',fmt(total/12)])+'<div class="bars">'+cal.map((v,i)=>'<div>'+fmt(v)+'<i style="height:'+Math.max(2,v/Math.max(1,...cal)*85)+'px;background:'+(v===Math.max(...cal)&&v>0?'#c66b86':'#549683')+'"></i><small>'+(i+1)+' 月</small></div>').join('')+'</div>'+tip('一年有 '+cal.filter(v=>v===0).length+' 個月沒有配息。月平均分攤全年金額，實際入帳還得看月份。')+'<details><summary>查看示範部位、分配月份與原假設年配息率</summary>'+flow.join('')+'<p>各部位按股債金額等比例縮放，以未取整金額計算。配息率及月份僅供示範。</p></details>';
- }else if(active==='income'){
- let bal=val('init');for(let j=0;j<val('years')*12;j++)bal=bal*(1+val('rate')/1200)+val('save');
- const r=incomePlan({spend:val('spend'),fixed:val('fixed'),dividend:val('div'),buffer:val('buffer'),cut:val('hair')});
- out.innerHTML='<h3>複利累積 · 第 '+val('years')+' 年</h3>'+stat(['期末估值',fmt(bal/10000)+' 萬'],['換算今天購買力',fmt(bal/10000/Math.pow(1.02,val('years')))+' 萬'])+'<p>每月月底投入，年報酬率除以 12 計息，年通膨假設為 2%。</p><hr style="border:0;border-top:1px solid #dde6df;margin:22px 0"><h3>獨立情境 · 退休第一年</h3>'+stat(['最早不足',r.first?r.first+' 月':'足夠'],['最大缺口',fmt(r.short)+' 元'],['所需期初現金',fmt(r.need)+' 元'])+tip('全年收入減支出為 '+fmt(r.total)+' 元。每季末才收到配息，請對照下方月底餘額。')+'<details open><summary>逐月餘額</summary><div class="bars">'+r.months.map(m=>'<div><small>'+m.month+' 月</small><span style="color:'+(m.balance<0?'#9e3454':'#185747')+'">'+fmt(m.balance)+'</span></div>').join('')+'</div></details>';
- }else if(active==='finder'){
- try{const r=filterQuery($('filter').value);out.innerHTML='<h3>合成樣本 · 24 家</h3>'+r.rules.map((rule,i)=>row(rule.label,'剩 '+r.counts[i]+' 家')).join('')+tip('排除該欄缺值與無效本益比。下列依代碼排列。')+row('代碼 · 股價','本益比 ／ 營收年增')+r.rows.map(x=>row(x.code+' · '+x.price+' 元',x.pe+' 倍 ／ '+x.growth+'%')).join('')}catch(e){out.textContent=e.message}
- }else if(active==='audit'){
- const calc=val('mode'),mask=(val('lot')===1000?4:0)+(val('fee')?1:0)+(val('slip')?2:0);
- const r=calc?runMaBacktest(makeSyntheticData(2401,300),{lot:val('lot'),feeBps:val('fee'),slipBps:val('slip'),initialCash:100000,fast:20,slow:60}):saved[mask];
- out.innerHTML='<h3>'+(calc?'合成行情 · 300 筆':'歷史案例 · 2026/07/01 至 10/30')+'</h3>'+stat(['期末權益',fmt(r.end,2)],['期間報酬',((r.end/100000-1)*100).toFixed(2)+'%'],['成交筆數',r.tradeCount??r.trades.length])+row('資金不足的次數',r.blocked)+row('期末持股',fmt(r.shares)+' 股')+row('最大回撤',r.maxDD.toFixed(2)+'%')+tip((r.tradeCount??r.trades.length)?'有進場。請一起看成交筆數、成本與回撤，再判斷這段期間的結果。':'未進場。資金買不到一個交易單位，0% 無法說明策略風險。請改成 1 股比較。')+'<p>前一日收盤的短均線高於長均線時，在次日開盤模擬買進，反之出場。手續費開啟時，賣出另計 0.1% 成本。歷史案例只保留八組彙總值，合成模式在本頁重跑計算。</p>';
- }else{
- try{const s=sizeTest(val('qty'),val('cap'));out.innerHTML='<h3>下跌 5% 的模擬情境</h3>'+stat(['買入含費',fmt(s.gross+s.fee,2)],['價差損失',fmt(s.shock,2)])+tip(s.blocked?(s.shortCash?'可用現金不足。':'已超出損失上限。')+'本次最多可試算 '+s.max+' 股。':'這個股數符合假設。先核對買入金額與損失，再確認模擬。')+(s.blocked?(s.max?btn('改用 '+s.max+' 股重算','reduce'):''):btn('開始 3 秒確認','wait'))+'<div id="trade"></div><p style="margin-top:14px">以合成行情試算，買入費率 0.1%，賣出總費率 0.2%。各次練習獨立計算，不會送單。</p><div id="record"></div>';
- if($('reduce'))$('reduce').onclick=()=>{$('qty').value=s.max;render()};
- if($('wait'))$('wait').onclick=()=>{const w=$('wait');w.disabled=true;let n=3;w.textContent='再等 3 秒';timer=setInterval(()=>{if(--n>0){w.textContent='再等 '+n+' 秒';return}clearInterval(timer);w.textContent='確認模擬 '+s.qty+' 股';w.disabled=false;w.onclick=()=>{const c=closeLesson(s,val('days'));log.unshift([s.qty+' 股 · '+val('days')+' 日',fmt(c.net,2)+' 元']);$('trade').innerHTML=stat(['賣出價',fmt(c.exit,2)],['價差',fmt(c.diff,2)],['費用',fmt(c.fees,2)],['淨損益',fmt(c.net,2)]);w.disabled=true;records()};},1000)};
- function records(){$('record').innerHTML=log.length?'<h3>最近五次模擬</h3>'+log.slice(0,5).map(x=>row(...x)).join(''):''}records()
- }catch(e){out.textContent=e.message}
- }
-}
-$('controls').oninput=render;$('nav').onclick=e=>{if(e.target.dataset.key){$('msg').textContent='';openTab(e.target.dataset.key)}};
-$('reset').onclick=()=>{active=null;Object.keys(state).forEach(k=>delete state[k]);log.length=0;$('msg').textContent='';$('query').value='';openTab('plan')};
-$('go').onclick=()=>{const q=$('query').value.trim(),i=predictIntent(q);
- if(/本益比|營收|股價|收盤價/i.test(q)){openTab('finder');$('filter').value=q;render();$('msg').textContent='已送至條件選股。';return}
- if(!i){$('msg').textContent='問法還不夠明確，請直接選下方工具。';return}openTab(i.route);$('msg').textContent='最接近的範例問法是「'+i.text+'」。'};
-$('query').onkeydown=e=>{if(e.key==='Enter')$('go').click()};
-const key=location.hash.slice(1);openTab('plan');if(Object.hasOwn(tabs,key))openTab(key);
-window.onhashchange=()=>{const k=location.hash.slice(1);if(Object.hasOwn(tabs,k))openTab(k)};
+        <div class="nav-group">
+          <div class="nav-group-label">透明與設定</div>
+          <button class="nav-btn" data-route="freshness"><span class="ico">✅</span><span class="lbl">資料狀態與快照核對</span></button>
+          <button class="nav-btn" data-route="method"><span class="ico">📖</span><span class="lbl">方法論與使用說明</span></button>
+          <button class="nav-btn" data-route="settings"><span class="ico">⚙️</span><span class="lbl">個人設定</span></button>
+        </div>
+      </div>
 
-</script></body></html>
+      <div class="side-foot">
+        <button class="fresh-mini" id="btn-side-fresh">
+          <i class="dot" id="side-fresh-dot"></i>
+          <span id="side-fresh-txt">載入資料狀態中…</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="開啟選單">☰</button>
+          <div class="crumb-wrap">
+            <h1 id="page-title">盤前總覽</h1>
+            <span class="crumb-sub" id="page-sub">慢一點，把決定想清楚。</span>
+          </div>
+          <!-- 頂部常駐大盤／櫃買模擬走勢條 -->
+          <div class="idx-ticker-strip" id="top-idx-ticker"></div>
+        </div>
+        <div class="top-right">
+          <div class="quick-nav-pills">
+            <button class="pill" data-qroute="treemap" title="Squarified Treemap 熱力圖">🗺️ 熱力圖</button>
+            <button class="pill" data-qroute="strategies" title="12 大策略選股牆">🎯 選股</button>
+            <button class="pill" data-qroute="etf" title="30 檔 ETF 與折溢價專區">🧺 ETF</button>
+            <button class="pill" data-qroute="compare" title="多檔個股／ETF 並排 PK">⚔️ PK</button>
+          </div>
+          <button class="pill teal" id="btn-fresh-pill" title="查看各項資料更新狀態">
+            <i class="dot"></i><span id="top-fresh-lbl">資料載入中…</span>
+          </button>
+          <button class="pill" id="btn-sync-live" title="使用同一份快照重新計算（會重設當頁輸入）">↻ 重算</button>
+          <button class="pill" id="btn-alerts-open" title="管理到價提醒">⏰ <span class="cnt" id="top-alert-cnt">0</span></button>
+          <button class="pill" id="btn-noti-open" title="站內通知">🔔 <span class="cnt" id="top-noti-cnt">0</span></button>
+          <button class="pill rose" id="btn-bridge-open" title="資料、計算與隱私說明">展示說明</button>
+          <button class="icon-btn" id="btn-quick-theme" title="切換淺色／深夜主題">◐</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="demo-strip"><button id="demo-help">公開教學版 ⓘ</button><span>2026/12/18 快照 · 走勢、公告及策略含合成案例 · 僅供模擬</span></div>
+        <div role="status" id="loading-local" hidden></div>
+        <div id="view-root" class="view-root"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <dialog id="dlg-search" aria-label="全站快速搜尋">
+    <div class="card-head">
+      <h3>🔍 搜尋股票、ETF 或功能頁</h3>
+      <button class="icon-btn" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <input id="cmd-input" type="search" placeholder="輸入代號（00981A、2330）、比較（0050 vs 00981A）或選股條件（PE小於15; 殖利率大於5%）…" autocomplete="off">
+    <div id="cmd-results" class="cmd-results"></div>
+  </dialog>
+
+  <!-- Price Alert Modal -->
+  <dialog id="dlg-alert" aria-label="設定到價提醒">
+    <div class="card-head">
+      <h3>⏰ 到價提醒設定</h3>
+      <button class="icon-btn" onclick="this.closest('dialog').close()">✕</button>
+    </div>
+    <form id="alert-form" class="grid" style="gap:12px">
+      <div class="grid g-2">
+        <div>
+          <label class="card-sub">股票／ETF 代號</label>
+          <input id="al-code" type="text" placeholder="例如 2330 或 0050" required maxlength="8">
+        </div>
+        <div>
+          <label class="card-sub">提醒備註（選填）</label>
+          <input id="al-note" type="text" placeholder="例如：新手第 2 批拉回買點" maxlength="60">
+        </div>
+      </div>
+      <div class="grid g-2">
+        <div>
+          <label class="card-sub">上漲突破提醒價（元，可留空）</label>
+          <input id="al-above" type="number" step="0.01" placeholder="高於此價通知">
+        </div>
+        <div>
+          <label class="card-sub">下跌回檔提醒價（元，可留空）</label>
+          <input id="al-below" type="number" step="0.01" placeholder="低於此價通知">
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="btn" onclick="this.closest('dialog').close()">關閉</button>
+        <button type="submit" class="btn primary">儲存提醒</button>
+      </div>
+    </form>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+    <div class="card-sub" style="margin-bottom:8px">已設定的到價提醒（儲存於本機瀏覽器）</div>
+    <div id="al-list"></div>
+  </dialog>
+
+  <dialog id="dlg-bridge" aria-label="展示說明">
+   <form method="dialog"><div class="card-head"><h3>關於公開展示版</h3><button class="icon-btn" aria-label="關閉">✕</button></div>
+   <p>選股使用 2026/12/18 盤後快照，部分標的、日線與籌碼採教學情境。公告、指數、訊號與策略模擬請勿用於實際交易。</p>
+   <p>研究對話採本機規則解析，可用「分析 2330」或「本益比低於 15」練習。量化驗證可切換先前的 0050 實驗結果。研究工作台可自行調整參數並回測。</p>
+   <p>程式在瀏覽器內計算。自選、模擬倉與筆記留在這台裝置，清除網站資料前請先匯出。提醒依快照比對，不會在背景推播。</p>
+   <button class="btn teal" id="data-more">查看資料範圍</button></form>
+  </dialog>
+
+  <!-- Wait-Duck 3-Second Reconfirm Dialog (Paper Trading Guard) -->
+  <dialog id="dlg-reconfirm" aria-label="等等鴨三秒冷靜核對">
+    <div class="eyebrow">RECONFIRM ／ 先等三秒，再做決定</div>
+    <h3 style="margin:6px 0 12px;font-size:20px">模擬委託覆核</h3>
+    <div id="rc-body"></div>
+    <label style="display:flex;align-items:flex-start;gap:8px;margin:14px 0;font-size:13px;line-height:1.6">
+      <input type="checkbox" id="rc-check" style="margin-top:3px">
+      <span>我已核對標的、方向、股數、預估下跌 5% 損失與決策理由，並了解這只會寫入本機模擬帳本。</span>
+    </label>
+    <div id="rc-timer" class="card-sub" style="margin-bottom:14px"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px">
+      <button class="btn" id="rc-cancel">取消這筆</button>
+      <button class="btn teal" id="rc-confirm" disabled>確認模擬成交</button>
+    </div>
+  </dialog>
+
+  <!-- Floating Wait-Duck Research Agent -->
+  <button class="agent-fab" id="btn-agent-toggle" aria-label="開啟等等鴨研究助理">
+    <img src="assets/duck-logo.svg" alt="">
+    <span>問問等等鴨 ＋</span>
+  </button>
+  <section class="agent-panel" id="agent-panel" hidden aria-label="等等鴨研究助理">
+    <div class="card-head" style="margin-bottom:4px">
+      <h3>🦆 等等鴨研究助理</h3>
+      <button class="icon-btn" id="btn-agent-close">✕</button>
+    </div>
+    <div class="card-sub" id="agent-status">教學快照 · 本機規則解析</div>
+    <div class="agent-msgs" id="agent-msgs">
+      <div class="agent-msg">嗨！我是等等鴨。你可以問我大盤環境、任一檔台股（例如輸入「分析 2330」）、新手股債配置原則，或前往研究工作台試算不同策略。</div>
+    </div>
+    <div class="chip-group">
+      <button class="chip-btn" data-aq="目前大盤環境適合新手一次投入嗎？">大盤與分批建議</button>
+      <button class="chip-btn" data-aq="幫我看 00981A 主動式 ETF 的五線譜與持股">解析 00981A</button>
+      <button class="chip-btn" data-aq="幫我看 2330 台積電的技術面與基本面">解析 2330</button>
+      <button class="chip-btn" data-aq="新手股債比 60/40 和 80/20 差在哪？">股債比教學</button>
+    </div>
+    <form id="agent-form" style="display:flex;gap:8px">
+      <input id="agent-in" type="text" placeholder="輸入股票代號或投資問題…" maxlength="600">
+      <button class="btn primary" type="submit">送出</button>
+    </form>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
