@@ -42,7 +42,7 @@ class Router:
         try:
             if path == "/api/report/generate":
                 kind = body.get("kind", "premarket")
-                return self._send_json({"ok": True, **ENGINE.get_report(kind=kind)})
+                return self._send_json({"ok": True, **ENGINE.get_report(kind=kind,report_date=body.get("date"))})
             if path == "/api/iwencai/chat":
                 return self._send_json(run_iwencai_chat(
                     ENGINE,

@@ -835,7 +835,7 @@ export async function renderReport(root, ctx) {
       <div>
         <div class="eyebrow">DAILY RESEARCH BRIEFING</div>
         <h2>每日盤前／盤後報告</h2>
-        <p>自動彙整加權指數、國際連動、三大法人籌碼、強弱產業與今日量化訊號，三分鐘完成開盤前／收盤後功課。</p>
+        <p>盤前看前一日，盤後才納入當日。切換日期可比較合成樣本，最後一天的盤後報告另附教材快照。</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <div class="tabs" id="rp-tabs">
@@ -851,7 +851,7 @@ export async function renderReport(root, ctx) {
 
   const load = async (force = false) => {
     const d = force
-      ? await ctx.postApi('/api/report/generate', { kind })
+      ? await ctx.postApi('/api/report/generate', { kind, date:selDate })
       : await ctx.getApi(`/api/report?kind=${kind}&date=${encodeURIComponent(selDate)}`);
     const sel = root.querySelector('#rp-date');
     if (sel.options.length === 0) {
@@ -877,7 +877,7 @@ export async function renderReport(root, ctx) {
       <div class="grid g-2">
         <section class="card">
           <div class="card-head"><h3>🚀 領漲產業 Top 5</h3></div>
-          ${d.topSectors.map(s => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px"><b>${esc(s.sector)} <small class="card-sub">領漲 ${esc(s.leader)}</small></b><b class="up">+${s.avgChg.toFixed(2)}%</b></div>`).join('')}
+          ${d.topSectors.map(s => `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px"><b>${esc(s.sector)} <small class="card-sub">${s.leader?'領漲 '+esc(s.leader):'樣本 '+s.count+' 檔'}</small></b><b class="${chgCls(s.avgChg)}">${s.avgChg>=0?'+':''}${s.avgChg.toFixed(2)}%</b></div>`).join('')}
         </section>
         <section class="card">
           <div class="card-head"><h3>🧊 落後產業 Bottom 5</h3></div>

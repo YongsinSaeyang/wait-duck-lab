@@ -382,6 +382,12 @@ export function renderWizardView(root, ctx) {
         <img src="assets/duck-portrait.svg" alt="抱著研究筆記本的等等鴨">
       </div>
 
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 16px">
+        <button class="btn teal sm" id="student-example">套用影片範例</button>
+        <span class="card-sub">學生 · 30 萬元 · 預備金 3 個月 · 可接受下跌 15% · 分 4 批</span>
+        <button class="btn sm" id="undo-example" ${ctx.state.beforeExample?'':'hidden'}>還原先前問卷</button>
+        <button class="btn sm" id="see-dividends">前往配息月曆 →</button>
+      </div>
       <div class="wiz-stepper">
         ${stepsMeta.map(([num, title], idx) => `
           <button class="wiz-step-pill ${step === idx ? 'on' : step > idx ? 'done' : ''}" data-wstep="${idx}">
@@ -399,6 +405,18 @@ export function renderWizardView(root, ctx) {
 
     root.querySelectorAll('[data-wstep]').forEach(b => b.onclick = () => { step = Number(b.dataset.wstep); draw(); });
 
+    root.querySelector('#student-example').onclick=()=>{
+      if(!ctx.state.beforeExample)ctx.state.beforeExample=structuredClone({ans,overrides,step});
+      Object.assign(ans,DEFAULT_ANSWERS,{stage:'starter',maxDD:15,emergencyFund:'partial',entryMode:'equal_dca'});
+      Object.assign(overrides,{eqPct:null,cashPct:null,excluded:[],added:[]});
+      step=1;draw();ctx.toast('已試算學生範例。前往配息月曆後，按「匯入問卷藍圖」查看每月金額。');
+    };
+    root.querySelector('#undo-example').onclick=()=>{
+      const saved=ctx.state.beforeExample;if(!saved)return;
+      Object.assign(ans,saved.ans);Object.assign(overrides,saved.overrides);step=saved.step;
+      ctx.state.beforeExample=null;draw();ctx.toast('已還原原來的問卷設定');
+    };
+    root.querySelector('#see-dividends').onclick=()=>ctx.navigate('planner','div');
     const stage = root.querySelector('#wiz-stage');
     if (step === 0) renderStepQuestions(stage, ans, overrides, plan, () => { step = 1; draw(); }, draw);
     else if (step === 1) renderStepAssetMix(stage, ans, overrides, plan, () => { step = 0; draw(); }, () => { step = 2; draw(); }, draw);
@@ -512,7 +530,7 @@ function renderStepQuestions(el, ans, overrides, plan, onNext, redraw) {
       <h3 style="margin:6px 0 4px">你希望怎麼把這筆資金分批投入市場？</h3>
       ${optCards('entryMode', [
         { v: 'auto_env', t: '依大盤環境自動校準（推薦）', d: `目前市場情緒 ${plan.env.sentiment}（${plan.env.sentimentLabel}），自動調整首批比重與分批數。` },
-        { v: 'equal_dca', t: '等額定時分批（4 批 × 25%）', d: '每 3 週固定投入四分之一，最無壓力、完全不怕買在單一高點。' },
+        { v: 'equal_dca', t: '等額定時分批（4 批 × 25%）', d: '每 3 週固定投入四分之一，分散進場時間，仍有價格下跌的風險。' },
         { v: 'pyramid_dip', t: '金字塔逢回檔加碼（25% → 30% → 45%）', d: '先建底倉，回檔 -5% / -10% 越跌買越多（附時間保底日避免踏空）。' },
       ])}
     </div>
@@ -854,7 +872,7 @@ function renderStepSizingAndTranches(el, ans, overrides, plan, ctx, onPrev, redr
   el.querySelectorAll('[data-open-inst]').forEach(b => b.onclick = () => ctx.openInstrument(b.dataset.openInst));
   el.querySelectorAll('[data-emode]').forEach(b => b.onclick = () => { ans.entryMode = b.dataset.emode; redraw(); });
   el.querySelector('#w-prev3').onclick = onPrev;
-  el.querySelector('#w-redo').onclick = () => { ctx.state.wizardStep = 0; renderWizardView(el.closest('#view-root'), ctx); };
+  el.querySelector('#w-redo').onclick = () => { ctx.state.wizardStep = 0; ctx.navigate('wizard'); };
 
   // One-click integrations!
   el.querySelector('#w-act-wl').onclick = () => {

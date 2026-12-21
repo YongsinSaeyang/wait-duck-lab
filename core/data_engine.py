@@ -1,4 +1,4 @@
-"""等等鴨 V4｜台股量化研究與新手配置資料引擎（零外部依賴，支援官方即時公開資料與離線快照無縫回退）."""
+"""等等鴨 V4｜台股量化研究與新手配置資料引擎（公開版，固定快照與合成行情示範）."""
 from __future__ import annotations
 
 import datetime as dt
@@ -1618,7 +1618,7 @@ class MarketDataEngine:
             hit = self._cache.get("live_news")
         if hit and hit[1]:
             items = hit[1]
-            src = "TWSE OpenAPI t187ap04_L（即時抓取）"
+            src = "教學公告快照"
         else:
             items = [
                 {"date": "2026-12-18", "time": "17:42", "code": "2330", "name": "台積電", "subject": "【模擬】代子公司公告資本預算與先進封裝廠務設備取得資訊", "riskHits": [], "isRisk": False},
@@ -1641,6 +1641,43 @@ class MarketDataEngine:
         sp = self.get_signals_and_positions()
         world = self.get_world_markets()
         d = report_date or self.snapshot_date
+        is_pre=kind=="premarket"
+        # Only the most recent close has a full snapshot. Earlier briefings
+        # compare teaching series, with a strictly earlier cutoff for pre-open.
+        slots=_bdate_list(self.snapshot_date,7)[::-1]
+        if d not in slots:
+            d=self.snapshot_date
+        if is_pre or d!=self.snapshot_date:
+            lag=slots.index(d)+int(is_pre)
+            def summary(code):
+                bars=self.get_ohlcv(code,242,try_live=False)[0]
+                i=len(bars)-lag-1
+                b=bars[i]
+                return b["d"],b["c"],100*(b["c"]/bars[i-1]["c"]-1),100*(b["c"]/bars[i-5]["c"]-1)
+            last,level,move,week=summary("TAIEX")
+            group={}
+            entries=[]
+            for code in ["2330","2454","2303","2317","2382","2308","2412","2002","1301","1303","2881","2882","2891","2603","2615","1101","1216","2912","6505","3711"]:
+                st=self.stocks.get(code)
+                if not st or not st.get("close"):continue
+                _,close,pct,delta=summary(code)
+                group.setdefault(st["industry"],[]).append(pct)
+                entries.append((pct,code,st["name"],close,delta))
+            entries.sort(reverse=True)
+            sectors=sorted(({"name":k,"sector":k,"avgChg":round(sum(v)/len(v),2),"count":len(v)} for k,v in group.items()),key=lambda a:a["avgChg"],reverse=True)
+            def desc(items):
+                return [f"{code} {name}　收 {close:,.2f} 元，單日 {pct:+.2f}%，五日 {delta:+.2f}%。" for pct,code,name,close,delta in items]
+            return {
+                "kind":kind,"date":d,"generatedAt":dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M:%S"),
+                "headline":f"教學回放｜截至 {last}，模擬加權 {level:,.2f} 點（{move:+.2f}%），近五日 {week:+.2f}%",
+                "sections":[
+                    {"title":"資料範圍","bullets":["盤前只計到前一個模擬交易日。" if is_pre else "盤後納入所選日期的模擬收盤價。",
+                        "以期末快照校準的合成日線，供比較時間切點，未還原當時實際行情。"]},
+                    {"title":"樣本廣度","bullets":[f"追蹤 {len(entries)} 檔樣本，單日上漲 {sum(e[0]>0 for e in entries)} 檔、下跌 {sum(e[0]<0 for e in entries)} 檔。","同產業樣本的單日漲跌幅等權平均，排名僅限本組。"]},
+                    {"title":"單日相對較強的三檔","bullets":desc(entries[:3])},{"title":"單日相對較弱的三檔","bullets":desc(entries[:-4:-1])}],
+                "topSectors":sectors[:5],"bottomSectors":sectors[:-6:-1],"signalsPreview":[],
+                "dates":[{"date":x} for x in slots]}
+
         top_secs = flows["sectors"][:5]
         bot_secs = flows["sectors"][-5:][::-1]
         is_pre = kind == "premarket"

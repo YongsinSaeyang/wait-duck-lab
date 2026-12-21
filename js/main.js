@@ -1,13 +1,13 @@
 /**
  * 等等鴨 V4｜主控台與全站路由
- * 統一管理：20 個核心頁面路由、Ctrl+K 全站搜尋、到價提醒、通知中心、自選股、研究筆記、
+ * 統一管理：38 個頁面、Ctrl+K 全站搜尋、到價提醒、通知中心、自選股、研究筆記、
  * 偏好設定（主題/紅綠配色/密度/K線）、教學模式、等等鴨研究助理。
  */
 import {request} from './engine.js';
 import { sparkSvg } from './charts.js';
-import { renderWizardView } from './wizard.js';
+import { renderWizardView } from './wizard.js?v=38b';
 import { renderOverview, renderMarketOverview, renderMarketEnv, renderRankings, renderCalendar } from './views-market.js';
-import { renderInstrument, renderRadar, renderWatchlist, renderReport, renderNews, renderEvents } from './views-research.js';
+import { renderInstrument, renderRadar, renderWatchlist, renderReport, renderNews, renderEvents } from './views-research.js?v=38b';
 import { renderSignals, renderPositions, renderPerf, renderBacktest, renderLearning } from './views-trading.js';
 import { renderPaperDesk, renderDuckLab, renderJournal } from './views-ducklab.js';
 import { renderFreshness, renderMethod, renderSettings } from './views-system.js';
@@ -18,7 +18,7 @@ import {
   renderEtfHubView,
   renderComparePKView,
   renderPlannerView,
-} from './views-fugle.js';
+} from './views-fugle.js?v=38b';
 import {
   renderAiChatView,
   renderAiScreenerView,
@@ -213,7 +213,7 @@ const ctx = {
     document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.route === r));
     $('page-title').textContent = ROUTES[r].title;
     $('page-sub').textContent = ROUTES[r].sub;
-    const hashTarget = r === 'instrument' && extra ? `#instrument/${extra}` : r==='calendar'?'#earnings':`#${r}`;
+    const hashTarget = r === 'instrument' && extra ? `#instrument/${extra}` : r==='calendar'?'#earnings':r==='planner'&&extra==='div'?'#dividends':`#${r}`;
     if (location.hash !== hashTarget) history.replaceState(null, '', hashTarget);
 
     const region = $('view-root');
@@ -246,7 +246,7 @@ const ctx = {
       this.cache = {};
       this.toast('已重算教學快照。');
       await bootstrapHeader();
-      this.navigate(this.state.route, this.state.route === 'instrument' ? this.state.activeCode : null);
+      this.navigate(this.state.route, this.state.route === 'instrument' ? this.state.activeCode : location.hash==='#dividends'?'div':null);
     } catch {
       this.toast('重算失敗，請確認網路後重新整理。');
     }
@@ -535,7 +535,7 @@ function routeFromHash() {
   const h = location.hash.replace(/^#/, '');
   if (!h) return ctx.navigate('start');
   if(h==='plan')return ctx.navigate('wizard');
-  if(h==='dividends'||h==='calendar')return ctx.navigate('planner').then(()=>document.querySelector('#pl-tabs [data-t="div"]')?.click());
+  if(h==='dividends'||h==='calendar')return ctx.navigate('planner','div');
   if(h==='earnings')return ctx.navigate('calendar');
   if (h.startsWith('instrument/')) return ctx.openInstrument(h.split('/')[1]);
   return ctx.navigate(h);

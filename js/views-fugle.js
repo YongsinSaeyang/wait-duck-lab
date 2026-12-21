@@ -856,7 +856,7 @@ export function plannerImport(picks) {
   }));
 }
 
-export async function renderPlannerView(root, ctx) {
+export async function renderPlannerView(root, ctx, startTab) {
   let tab = 'dca';
   const dca = ctx.loadLS('wd5-dca', { initWan: 30, monthlyWan: 1.5, years: 20, rate: 7.5, inflation: 2.0, swr: 4.0 });
   let divHoldings = ctx.loadLS('wd5-div-plan', [
@@ -1059,7 +1059,7 @@ export async function renderPlannerView(root, ctx) {
           <div class="card-head">
             <div>
               <h3>📊 1～12 月預估配息現金流柱狀圖</h3>
-              <div class="card-sub">依配置金額、假設殖利率及配息月份試算，預留現金不計息。</div>
+              <div class="card-sub">先按「匯入問卷藍圖」帶入最新的股債部位，預留現金不計息。金額、殖利率與配息月份均為假設。</div>
             </div>
           </div>
           <div id="div-bar-chart" style="min-height:200px"></div>
@@ -1077,7 +1077,7 @@ export async function renderPlannerView(root, ctx) {
             <h3>🧺 持股投入調整</h3>
             <div class="chip-group">
               <button class="btn ghost sm" id="div-imp-wl">匯入自選股</button>
-              <button class="btn ghost sm" id="div-imp-wiz">匯入問卷藍圖</button>
+              <button class="btn teal sm" id="div-imp-wiz">匯入問卷藍圖</button>
             </div>
           </div>
           <div style="display:grid;gap:8px;margin-bottom:12px" id="div-rows">
@@ -1091,7 +1091,7 @@ export async function renderPlannerView(root, ctx) {
                   <div><label class="card-sub">投入金額 (萬)</label><input type="number" data-amt="${idx}" min="0" step="0.0001" value="${h.amountWan}"></div>
                   <div><label class="card-sub">預估殖利率 (%)</label><input type="number" data-yld="${idx}" min="0" max="20" step="0.1" value="${h.yieldPct}"></div>
                 </div>
-                <div class="card-sub" style="margin-top:5px">配息月份：${(h.months || []).join('、') || '不配息'} 月</div>
+                <div class="card-sub" style="margin-top:5px">${h.months?.length?'配息月份　'+h.months.join('、')+' 月':'不配息（不計入月曆收入）'}</div>
               </div>`).join('')}
           </div>
           <div style="display:flex;gap:8px">
@@ -1118,7 +1118,7 @@ export async function renderPlannerView(root, ctx) {
       renderDivCal();
     });
     root.querySelectorAll('[data-yld]').forEach(inp => inp.onchange = () => {
-      divHoldings[Number(inp.dataset.yld)].yieldPct = Math.max(0, Number(inp.value) || 0);
+      divHoldings[Number(inp.dataset.yld)].yieldPct = Math.min(20, Math.max(0, Number(inp.value) || 0));
       renderDivCal();
     });
 
@@ -1131,11 +1131,11 @@ export async function renderPlannerView(root, ctx) {
         if (!/^[0-9A-Z]{4,8}$/.test(c) || divHoldings.some(h => h.code === c)) continue;
         let name = c, yld = 4.0, freq = '季配';
         if (etfMap[c]) {
-          name = etfMap[c].name; yld = etfMap[c].yield || 3.5; freq = etfMap[c].divFreq || '季配';
+          name = etfMap[c].name; yld = etfMap[c].yield ?? 0; freq = etfMap[c].divFreq || '季配';
         } else {
           const inst = await ctx.getApi(`/api/instrument/${encodeURIComponent(c)}`);
           if (!inst.ok) continue;
-          name = inst.stock.name; yld = inst.stock.yield || 3.2; freq = inst.stock.divFreq || '年配';
+          name = inst.stock.name; yld = inst.stock.yield ?? 0; freq = inst.stock.divFreq || '年配';
         }
         added++; divHoldings.push({ code: c, name, amountWan: defaultWan, yieldPct: freq.includes('不配')?0:yld, months: freq.includes('不配')?[]:PAYOUT_MONTHS[c] || defaultPayoutMonths(freq) });
       }
@@ -1172,8 +1172,10 @@ export async function renderPlannerView(root, ctx) {
     root.querySelectorAll('#pl-tabs button').forEach(x => x.classList.remove('on'));
     b.classList.add('on');
     tab = b.dataset.t;
+    if(root.isConnected)history.replaceState(null,'',tab==='div'?'#dividends':'#planner');
     if (tab === 'dca') renderDca(); else renderDivCal();
   });
 
-  renderDca();
+  if(startTab==='div')root.querySelector('#pl-tabs [data-t="div"]').click();
+  else renderDca();
 }
